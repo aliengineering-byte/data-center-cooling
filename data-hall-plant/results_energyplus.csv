@@ -1,0 +1,5 @@
+case,python_MWh,energyplus_MWh,difference_percent,python_off_h,energyplus_off_h
+1,1947.5,1950.0,-0.1,0,0
+2,1612.9,1616.2,-0.2,0,0
+3,553.6,565.9,-2.2,3381,3315
+4,403.1,416.5,-3.2,4892,4804

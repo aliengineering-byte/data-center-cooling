@@ -1,0 +1,5 @@
+case,chillers_MWh,free_cooling_fans_MWh,air_handler_fans_MWh,pumps_MWh,total_MWh,cost_usd,compressors_off_h,partly_free_h,compressors_off_below_F
+1,1922.5,0.0,373.7,121.8,2418.1,273243.5,0,0,
+2,1592.2,0.0,373.7,121.8,2087.8,235922.2,0,0,
+3,549.4,106.6,373.7,121.8,1151.6,130129.9,3381,4765,48.7
+4,401.1,137.3,256.3,120.3,915.0,103394.5,4892,3254,59.7
