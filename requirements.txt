@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pandas<3
+npTDMS                      # cold-plate-test-bench: log in TDMS format
+pandapipes==0.12.0          # rack-cooling-loop: check of the piping
+pandapower==3.1.2           # used by pandapipes, newer versions do not work with it
+pyenergyplus-lbnl==26.1.0   # data-hall-plant: EnergyPlus 25.2
