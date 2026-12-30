@@ -1,0 +1,1157 @@
+! Case 4: water at 66 F, free cooling, both chillers and six air handlers
+! Data hall with 1 MW of servers near Washington Dulles Airport, weather file USA_VA_Sterling-Washington.Dulles.Intl.AP.724030_TMY3.epw
+! The chiller efficiency table holds the fitted efficiency of data_hall.py, relative to 66 F water and 95 F outdoors.
+
+Version,
+  25.2;                                   !- Version Identifier
+
+Timestep,
+  4;                                      !- Number of Timesteps per Hour
+
+SimulationControl,
+  No,                                     !- Do Zone Sizing Calculation
+  No,                                     !- Do System Sizing Calculation
+  No,                                     !- Do Plant Sizing Calculation
+  No,                                     !- Run Simulation for Sizing Periods
+  Yes;                                    !- Run Simulation for Weather File Run Periods
+
+Building,
+  Data hall,                              !- Name
+  0,                                      !- North Axis
+  Suburbs,                                !- Terrain
+  0.01,                                   !- Loads Convergence Tolerance Value
+  0.05,                                   !- Temperature Convergence Tolerance Value
+  FullExterior,                           !- Solar Distribution
+  40,                                     !- Maximum Number of Warmup Days
+  6;                                      !- Minimum Number of Warmup Days
+
+GlobalGeometryRules,
+  UpperLeftCorner,                        !- Starting Vertex Position
+  CounterClockWise,                       !- Vertex Entry Direction
+  World;                                  !- Coordinate System
+
+RunPeriod,
+  Typical year,                           !- Name
+  1,                                      !- Begin Month
+  1,                                      !- Begin Day of Month
+  ,                                       !- Begin Year
+  12,                                     !- End Month
+  31,                                     !- End Day of Month
+  ,                                       !- End Year
+  Sunday,                                 !- Day of Week for Start Day
+  No,                                     !- Use Weather File Holidays and Special Days
+  No,                                     !- Use Weather File Daylight Saving Period
+  No,                                     !- Apply Weekend Holiday Rule
+  No,                                     !- Use Weather File Rain Indicators
+  No;                                     !- Use Weather File Snow Indicators
+
+ScheduleTypeLimits,
+  Any number;                             !- Name
+
+Schedule:Constant,
+  Always on,                              !- Name
+  Any number,                             !- Schedule Type Limits Name
+  1;                                      !- Hourly Value
+
+Schedule:Constant,
+  Return air temperature,                 !- Name
+  Any number,                             !- Schedule Type Limits Name
+  36.11111111;                            !- Hourly Value
+
+Schedule:Constant,
+  Heating setpoint,                       !- Name
+  Any number,                             !- Schedule Type Limits Name
+  5;                                      !- Hourly Value
+
+Schedule:Constant,
+  Thermostat control type,                !- Name
+  Any number,                             !- Schedule Type Limits Name
+  4;                                      !- Hourly Value
+
+Schedule:Constant,
+  Water supply temperature,               !- Name
+  Any number,                             !- Schedule Type Limits Name
+  18.88888889;                            !- Hourly Value
+
+Schedule:Constant,
+  Glycol supply temperature,              !- Name
+  Any number,                             !- Schedule Type Limits Name
+  18.58888889;                            !- Hourly Value
+
+Material,
+  Gypsum board,                           !- Name
+  Smooth,                                 !- Roughness
+  0.0127,                                 !- Thickness
+  0.16,                                   !- Conductivity
+  800,                                    !- Density
+  1090;                                   !- Specific Heat
+
+Material,
+  Insulation,                             !- Name
+  Smooth,                                 !- Roughness
+  0.13,                                   !- Thickness
+  0.04,                                   !- Conductivity
+  30,                                     !- Density
+  1400;                                   !- Specific Heat
+
+Material,
+  Concrete floor,                         !- Name
+  MediumRough,                            !- Roughness
+  0.2,                                    !- Thickness
+  1.7,                                    !- Conductivity
+  2300,                                   !- Density
+  900;                                    !- Specific Heat
+
+Construction,
+  Hall wall and roof,                     !- Name
+  Gypsum board,                           !- Outside Layer
+  Insulation,                             !- Layer 2
+  Gypsum board;                           !- Layer 3
+
+Construction,
+  Hall floor,                             !- Name
+  Concrete floor;                         !- Outside Layer
+
+Zone,
+  Hall,                                   !- Name
+  0,                                      !- Direction of Relative North
+  0,                                      !- X Origin
+  0,                                      !- Y Origin
+  0,                                      !- Z Origin
+  1,                                      !- Type
+  1,                                      !- Multiplier
+  4.5,                                    !- Ceiling Height
+  2700,                                   !- Volume
+  600;                                    !- Floor Area
+
+BuildingSurface:Detailed,
+  Wall S,                                 !- Name
+  Wall,                                   !- Surface Type
+  Hall wall and roof,                     !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  0.5,                                    !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  0,                                      !- Vertex 1 X-coordinate
+  0,                                      !- Vertex 1 Y-coordinate
+  4.5,                                    !- Vertex 1 Z-coordinate
+  0,                                      !- Vertex 2 X-coordinate
+  0,                                      !- Vertex 2 Y-coordinate
+  0,                                      !- Vertex 2 Z-coordinate
+  30,                                     !- Vertex 3 X-coordinate
+  0,                                      !- Vertex 3 Y-coordinate
+  0,                                      !- Vertex 3 Z-coordinate
+  30,                                     !- Vertex 4 X-coordinate
+  0,                                      !- Vertex 4 Y-coordinate
+  4.5;                                    !- Vertex 4 Z-coordinate
+
+BuildingSurface:Detailed,
+  Wall E,                                 !- Name
+  Wall,                                   !- Surface Type
+  Hall wall and roof,                     !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  0.5,                                    !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  30,                                     !- Vertex 1 X-coordinate
+  0,                                      !- Vertex 1 Y-coordinate
+  4.5,                                    !- Vertex 1 Z-coordinate
+  30,                                     !- Vertex 2 X-coordinate
+  0,                                      !- Vertex 2 Y-coordinate
+  0,                                      !- Vertex 2 Z-coordinate
+  30,                                     !- Vertex 3 X-coordinate
+  20,                                     !- Vertex 3 Y-coordinate
+  0,                                      !- Vertex 3 Z-coordinate
+  30,                                     !- Vertex 4 X-coordinate
+  20,                                     !- Vertex 4 Y-coordinate
+  4.5;                                    !- Vertex 4 Z-coordinate
+
+BuildingSurface:Detailed,
+  Wall N,                                 !- Name
+  Wall,                                   !- Surface Type
+  Hall wall and roof,                     !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  0.5,                                    !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  30,                                     !- Vertex 1 X-coordinate
+  20,                                     !- Vertex 1 Y-coordinate
+  4.5,                                    !- Vertex 1 Z-coordinate
+  30,                                     !- Vertex 2 X-coordinate
+  20,                                     !- Vertex 2 Y-coordinate
+  0,                                      !- Vertex 2 Z-coordinate
+  0,                                      !- Vertex 3 X-coordinate
+  20,                                     !- Vertex 3 Y-coordinate
+  0,                                      !- Vertex 3 Z-coordinate
+  0,                                      !- Vertex 4 X-coordinate
+  20,                                     !- Vertex 4 Y-coordinate
+  4.5;                                    !- Vertex 4 Z-coordinate
+
+BuildingSurface:Detailed,
+  Wall W,                                 !- Name
+  Wall,                                   !- Surface Type
+  Hall wall and roof,                     !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  0.5,                                    !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  0,                                      !- Vertex 1 X-coordinate
+  20,                                     !- Vertex 1 Y-coordinate
+  4.5,                                    !- Vertex 1 Z-coordinate
+  0,                                      !- Vertex 2 X-coordinate
+  20,                                     !- Vertex 2 Y-coordinate
+  0,                                      !- Vertex 2 Z-coordinate
+  0,                                      !- Vertex 3 X-coordinate
+  0,                                      !- Vertex 3 Y-coordinate
+  0,                                      !- Vertex 3 Z-coordinate
+  0,                                      !- Vertex 4 X-coordinate
+  0,                                      !- Vertex 4 Y-coordinate
+  4.5;                                    !- Vertex 4 Z-coordinate
+
+BuildingSurface:Detailed,
+  Roof,                                   !- Name
+  Roof,                                   !- Surface Type
+  Hall wall and roof,                     !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  0,                                      !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  0,                                      !- Vertex 1 X-coordinate
+  20,                                     !- Vertex 1 Y-coordinate
+  4.5,                                    !- Vertex 1 Z-coordinate
+  0,                                      !- Vertex 2 X-coordinate
+  0,                                      !- Vertex 2 Y-coordinate
+  4.5,                                    !- Vertex 2 Z-coordinate
+  30,                                     !- Vertex 3 X-coordinate
+  0,                                      !- Vertex 3 Y-coordinate
+  4.5,                                    !- Vertex 3 Z-coordinate
+  30,                                     !- Vertex 4 X-coordinate
+  20,                                     !- Vertex 4 Y-coordinate
+  4.5;                                    !- Vertex 4 Z-coordinate
+
+BuildingSurface:Detailed,
+  Floor,                                  !- Name
+  Floor,                                  !- Surface Type
+  Hall floor,                             !- Construction Name
+  Hall,                                   !- Zone Name
+  ,                                       !- Space Name
+  Adiabatic,                              !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  1,                                      !- View Factor to Ground
+  4,                                      !- Number of Vertices
+  0,                                      !- Vertex 1 X-coordinate
+  0,                                      !- Vertex 1 Y-coordinate
+  0,                                      !- Vertex 1 Z-coordinate
+  0,                                      !- Vertex 2 X-coordinate
+  20,                                     !- Vertex 2 Y-coordinate
+  0,                                      !- Vertex 2 Z-coordinate
+  30,                                     !- Vertex 3 X-coordinate
+  20,                                     !- Vertex 3 Y-coordinate
+  0,                                      !- Vertex 3 Z-coordinate
+  30,                                     !- Vertex 4 X-coordinate
+  0,                                      !- Vertex 4 Y-coordinate
+  0;                                      !- Vertex 4 Z-coordinate
+
+ElectricEquipment,
+  Servers,                                !- Name
+  Hall,                                   !- Zone or ZoneList or Space or SpaceList Name
+  Always on,                              !- Schedule Name
+  EquipmentLevel,                         !- Design Level Calculation Method
+  1000000,                                !- Design Level
+  ,                                       !- Watts per Floor Area
+  ,                                       !- Watts per Person
+  0,                                      !- Fraction Latent
+  0,                                      !- Fraction Radiant
+  0,                                      !- Fraction Lost
+  Servers;                                !- End-Use Subcategory
+
+ElectricEquipment,
+  Power distribution and outdoor air,     !- Name
+  Hall,                                   !- Zone or ZoneList or Space or SpaceList Name
+  Always on,                              !- Schedule Name
+  EquipmentLevel,                         !- Design Level Calculation Method
+  20000,                                  !- Design Level
+  ,                                       !- Watts per Floor Area
+  ,                                       !- Watts per Person
+  0,                                      !- Fraction Latent
+  0,                                      !- Fraction Radiant
+  0,                                      !- Fraction Lost
+  Other;                                  !- End-Use Subcategory
+
+Lights,
+  Lights,                                 !- Name
+  Hall,                                   !- Zone or ZoneList or Space or SpaceList Name
+  Always on,                              !- Schedule Name
+  LightingLevel,                          !- Design Level Calculation Method
+  6000,                                   !- Lighting Level
+  ,                                       !- Watts per Floor Area
+  ,                                       !- Watts per Person
+  0,                                      !- Return Air Fraction
+  0.3,                                    !- Fraction Radiant
+  0,                                      !- Fraction Visible
+  0,                                      !- Fraction Replaceable
+  General;                                !- End-Use Subcategory
+
+ZoneControl:Thermostat,
+  Hall thermostat,                        !- Name
+  Hall,                                   !- Zone or ZoneList Name
+  Thermostat control type,                !- Control Type Schedule Name
+  ThermostatSetpoint:DualSetpoint,        !- Control 1 Object Type
+  Hall setpoints;                         !- Control 1 Name
+
+ThermostatSetpoint:DualSetpoint,
+  Hall setpoints,                         !- Name
+  Heating setpoint,                       !- Heating Setpoint Temperature Schedule Name
+  Return air temperature;                 !- Cooling Setpoint Temperature Schedule Name
+
+ZoneHVAC:EquipmentConnections,
+  Hall,                                   !- Zone Name
+  Hall equipment,                         !- Zone Conditioning Equipment List Name
+  Air handler outlet,                     !- Zone Air Inlet Node or NodeList Name
+  Air handler inlet,                      !- Zone Air Exhaust Node or NodeList Name
+  Hall air node,                          !- Zone Air Node Name
+  Hall return air;                        !- Zone Return Air Node or NodeList Name
+
+ZoneHVAC:EquipmentList,
+  Hall equipment,                         !- Name
+  SequentialLoad,                         !- Load Distribution Scheme
+  ZoneHVAC:FourPipeFanCoil,               !- Zone Equipment 1 Object Type
+  Air handlers,                           !- Zone Equipment 1 Name
+  1,                                      !- Zone Equipment 1 Cooling Sequence
+  1,                                      !- Zone Equipment 1 Heating or No-Load Sequence
+  ,                                       !- Zone Equipment 1 Sequential Cooling Fraction Schedule Name
+  ;                                       !- Zone Equipment 1 Sequential Heating Fraction Schedule Name
+
+ZoneHVAC:FourPipeFanCoil,
+  Air handlers,                           !- Name
+  Always on,                              !- Availability Schedule Name
+  ConstantFanVariableFlow,                !- Capacity Control Method
+  74.6297763,                             !- Maximum Supply Air Flow Rate
+  ,                                       !- Low Speed Supply Air Flow Ratio
+  ,                                       !- Medium Speed Supply Air Flow Ratio
+  0,                                      !- Maximum Outdoor Air Flow Rate
+  ,                                       !- Outdoor Air Schedule Name
+  Air handler inlet,                      !- Air Inlet Node Name
+  Air handler outlet,                     !- Air Outlet Node Name
+  OutdoorAir:Mixer,                       !- Outdoor Air Mixer Object Type
+  Outdoor air mixer,                      !- Outdoor Air Mixer Name
+  Fan:SystemModel,                        !- Supply Air Fan Object Type
+  Air handler fans,                       !- Supply Air Fan Name
+  Coil:Cooling:Water,                     !- Cooling Coil Object Type
+  Air handler coils,                      !- Cooling Coil Name
+  0.03877390252,                          !- Maximum Cold Water Flow Rate
+  0,                                      !- Minimum Cold Water Flow Rate
+  0.0005,                                 !- Cooling Convergence Tolerance
+  Coil:Heating:Electric,                  !- Heating Coil Object Type
+  Heating coil (not used),                !- Heating Coil Name
+  0,                                      !- Maximum Hot Water Flow Rate
+  0,                                      !- Minimum Hot Water Flow Rate
+  0.001,                                  !- Heating Convergence Tolerance
+  ,                                       !- Availability Manager List Name
+  ,                                       !- Design Specification ZoneHVAC Sizing Object Name
+  Always on;                              !- Supply Air Fan Operating Mode Schedule Name
+
+Fan:SystemModel,
+  Air handler fans,                       !- Name
+  Always on,                              !- Availability Schedule Name
+  Mixer outlet,                           !- Air Inlet Node Name
+  Fan outlet,                             !- Air Outlet Node Name
+  74.6297763,                             !- Design Maximum Air Flow Rate
+  Discrete,                               !- Speed Control Method
+  0,                                      !- Electric Power Minimum Flow Rate Fraction
+  350,                                    !- Design Pressure Rise
+  0.95,                                   !- Motor Efficiency
+  1,                                      !- Motor In Air Stream Fraction
+  29256.74474,                            !- Design Electric Power Consumption
+  ,                                       !- Design Power Sizing Method
+  ,                                       !- Electric Power Per Unit Flow Rate
+  ,                                       !- Electric Power Per Unit Flow Rate Per Unit Pressure
+  0.62;                                   !- Fan Total Efficiency
+
+Coil:Cooling:Water,
+  Air handler coils,                      !- Name
+  Always on,                              !- Availability Schedule Name
+  0.03101912202,                          !- Design Water Flow Rate
+  74.6297763,                             !- Design Air Flow Rate
+  18.88888889,                            !- Design Inlet Water Temperature
+  36.61111111,                            !- Design Inlet Air Temperature
+  24.99741265,                            !- Design Outlet Air Temperature
+  0.0085,                                 !- Design Inlet Air Humidity Ratio
+  0.0085,                                 !- Design Outlet Air Humidity Ratio
+  Cooling coil water inlet,               !- Water Inlet Node Name
+  Cooling coil water outlet,              !- Water Outlet Node Name
+  Fan outlet,                             !- Air Inlet Node Name
+  Cooling coil air outlet,                !- Air Outlet Node Name
+  SimpleAnalysis,                         !- Type of Analysis
+  CounterFlow,                            !- Heat Exchanger Configuration
+  ,                                       !- Condensate Collection Water Storage Tank Name
+  ;                                       !- Design Water Temperature Difference
+
+Coil:Heating:Electric,
+  Heating coil (not used),                !- Name
+  Always on,                              !- Availability Schedule Name
+  1,                                      !- Efficiency
+  1000,                                   !- Nominal Capacity
+  Cooling coil air outlet,                !- Air Inlet Node Name
+  Air handler outlet;                     !- Air Outlet Node Name
+
+FluidProperties:GlycolConcentration,
+  EG30,                                   !- Name
+  EthyleneGlycol,                         !- Glycol Type
+  ,                                       !- User Defined Glycol Name
+  0.3;                                    !- Glycol Concentration
+
+FluidProperties:Name,
+  EG30,                                   !- Fluid Name
+  Glycol;                                 !- Fluid Type
+
+PlantLoop,
+  Chilled water,                          !- Name
+  UserDefinedFluidType,                   !- Fluid Type
+  EG30,                                   !- User Defined Fluid Type
+  Chilled water operation,                !- Plant Equipment Operation Scheme Name
+  Chilled water supply outlet,            !- Loop Temperature Setpoint Node Name
+  80,                                     !- Maximum Loop Temperature
+  -20,                                    !- Minimum Loop Temperature
+  0.03877390252,                          !- Maximum Loop Flow Rate
+  0,                                      !- Minimum Loop Flow Rate
+  autocalculate,                          !- Plant Loop Volume
+  Chilled water supply inlet,             !- Plant Side Inlet Node Name
+  Chilled water supply outlet,            !- Plant Side Outlet Node Name
+  Chilled water supply branches,          !- Plant Side Branch List Name
+  Chilled water supply connectors,        !- Plant Side Connector List Name
+  Chilled water demand inlet,             !- Demand Side Inlet Node Name
+  Chilled water demand outlet,            !- Demand Side Outlet Node Name
+  Chilled water demand branches,          !- Demand Side Branch List Name
+  Chilled water demand connectors,        !- Demand Side Connector List Name
+  SequentialLoad;                         !- Load Distribution Scheme
+
+SetpointManager:Scheduled,
+  Supply setpoint,                        !- Name
+  Temperature,                            !- Control Variable
+  Water supply temperature,               !- Schedule Name
+  Chilled water supply outlet;            !- Setpoint Node or NodeList Name
+
+SetpointManager:Scheduled,
+  Chiller setpoint,                       !- Name
+  Temperature,                            !- Control Variable
+  Water supply temperature,               !- Schedule Name
+  Chiller outlet;                         !- Setpoint Node or NodeList Name
+
+BranchList,
+  Chilled water supply branches,          !- Name
+  Supply inlet branch,                    !- Branch 1 Name
+  Chiller branch,                         !- Branch 2 Name
+  Supply bypass branch,                   !- Branch 3 Name
+  Supply outlet branch;                   !- Branch 4 Name
+
+ConnectorList,
+  Chilled water supply connectors,        !- Name
+  Connector:Splitter,                     !- Connector 1 Object Type
+  Supply splitter,                        !- Connector 1 Name
+  Connector:Mixer,                        !- Connector 2 Object Type
+  Supply mixer;                           !- Connector 2 Name
+
+Branch,
+  Supply inlet branch,                    !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pump:VariableSpeed,                     !- Component 1 Object Type
+  Chilled water pump,                     !- Component 1 Name
+  Chilled water supply inlet,             !- Component 1 Inlet Node Name
+  Pump outlet,                            !- Component 1 Outlet Node Name
+  HeatExchanger:FluidToFluid,             !- Component 2 Object Type
+  Free cooling,                           !- Component 2 Name
+  Pump outlet,                            !- Component 2 Inlet Node Name
+  Free cooling outlet;                    !- Component 2 Outlet Node Name
+
+Branch,
+  Chiller branch,                         !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Chiller:Electric:EIR,                   !- Component 1 Object Type
+  Chiller,                                !- Component 1 Name
+  Chiller inlet,                          !- Component 1 Inlet Node Name
+  Chiller outlet;                         !- Component 1 Outlet Node Name
+
+Branch,
+  Supply bypass branch,                   !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Supply bypass pipe,                     !- Component 1 Name
+  Supply bypass inlet,                    !- Component 1 Inlet Node Name
+  Supply bypass outlet;                   !- Component 1 Outlet Node Name
+
+Branch,
+  Supply outlet branch,                   !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Supply outlet pipe,                     !- Component 1 Name
+  Supply outlet pipe inlet,               !- Component 1 Inlet Node Name
+  Chilled water supply outlet;            !- Component 1 Outlet Node Name
+
+Pipe:Adiabatic,
+  Supply bypass pipe,                     !- Name
+  Supply bypass inlet,                    !- Inlet Node Name
+  Supply bypass outlet;                   !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Supply outlet pipe,                     !- Name
+  Supply outlet pipe inlet,               !- Inlet Node Name
+  Chilled water supply outlet;            !- Outlet Node Name
+
+Connector:Splitter,
+  Supply splitter,                        !- Name
+  Supply inlet branch,                    !- Inlet Branch Name
+  Chiller branch,                         !- Outlet Branch 1 Name
+  Supply bypass branch;                   !- Outlet Branch 2 Name
+
+Connector:Mixer,
+  Supply mixer,                           !- Name
+  Supply outlet branch,                   !- Outlet Branch Name
+  Chiller branch,                         !- Inlet Branch 1 Name
+  Supply bypass branch;                   !- Inlet Branch 2 Name
+
+BranchList,
+  Chilled water demand branches,          !- Name
+  Demand inlet branch,                    !- Branch 1 Name
+  Coil branch,                            !- Branch 2 Name
+  Demand bypass branch,                   !- Branch 3 Name
+  Demand outlet branch;                   !- Branch 4 Name
+
+ConnectorList,
+  Chilled water demand connectors,        !- Name
+  Connector:Splitter,                     !- Connector 1 Object Type
+  Demand splitter,                        !- Connector 1 Name
+  Connector:Mixer,                        !- Connector 2 Object Type
+  Demand mixer;                           !- Connector 2 Name
+
+Branch,
+  Demand inlet branch,                    !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Demand inlet pipe,                      !- Component 1 Name
+  Chilled water demand inlet,             !- Component 1 Inlet Node Name
+  Demand inlet pipe outlet;               !- Component 1 Outlet Node Name
+
+Branch,
+  Coil branch,                            !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Coil:Cooling:Water,                     !- Component 1 Object Type
+  Air handler coils,                      !- Component 1 Name
+  Cooling coil water inlet,               !- Component 1 Inlet Node Name
+  Cooling coil water outlet;              !- Component 1 Outlet Node Name
+
+Branch,
+  Demand bypass branch,                   !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Demand bypass pipe,                     !- Component 1 Name
+  Demand bypass inlet,                    !- Component 1 Inlet Node Name
+  Demand bypass outlet;                   !- Component 1 Outlet Node Name
+
+Branch,
+  Demand outlet branch,                   !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Demand outlet pipe,                     !- Component 1 Name
+  Demand outlet pipe inlet,               !- Component 1 Inlet Node Name
+  Chilled water demand outlet;            !- Component 1 Outlet Node Name
+
+Pipe:Adiabatic,
+  Demand inlet pipe,                      !- Name
+  Chilled water demand inlet,             !- Inlet Node Name
+  Demand inlet pipe outlet;               !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Demand bypass pipe,                     !- Name
+  Demand bypass inlet,                    !- Inlet Node Name
+  Demand bypass outlet;                   !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Demand outlet pipe,                     !- Name
+  Demand outlet pipe inlet,               !- Inlet Node Name
+  Chilled water demand outlet;            !- Outlet Node Name
+
+Connector:Splitter,
+  Demand splitter,                        !- Name
+  Demand inlet branch,                    !- Inlet Branch Name
+  Coil branch,                            !- Outlet Branch 1 Name
+  Demand bypass branch;                   !- Outlet Branch 2 Name
+
+Connector:Mixer,
+  Demand mixer,                           !- Name
+  Demand outlet branch,                   !- Outlet Branch Name
+  Coil branch,                            !- Inlet Branch 1 Name
+  Demand bypass branch;                   !- Inlet Branch 2 Name
+
+Pump:VariableSpeed,
+  Chilled water pump,                     !- Name
+  Chilled water supply inlet,             !- Inlet Node Name
+  Pump outlet,                            !- Outlet Node Name
+  0.03877390252,                          !- Design Maximum Flow Rate
+  280000,                                 !- Design Pump Head
+  17167.44577,                            !- Design Power Consumption
+  0.93,                                   !- Motor Efficiency
+  0,                                      !- Fraction of Motor Inefficiencies to Fluid Stream
+  0,                                      !- Coefficient 1 of the Part Load Performance Curve
+  1,                                      !- Coefficient 2 of the Part Load Performance Curve
+  0,                                      !- Coefficient 3 of the Part Load Performance Curve
+  0,                                      !- Coefficient 4 of the Part Load Performance Curve
+  0,                                      !- Design Minimum Flow Rate
+  Intermittent;                           !- Pump Control Type
+
+PlantEquipmentOperationSchemes,
+  Chilled water operation,                !- Name
+  PlantEquipmentOperation:CoolingLoad,    !- Control Scheme 1 Object Type
+  Chilled water cooling load,             !- Control Scheme 1 Name
+  Always on;                              !- Control Scheme 1 Schedule Name
+
+PlantEquipmentOperation:CoolingLoad,
+  Chilled water cooling load,             !- Name
+  0,                                      !- Load Range 1 Lower Limit
+  1e+10,                                  !- Load Range 1 Upper Limit
+  Chilled water equipment;                !- Range 1 Equipment List Name
+
+PlantEquipmentList,
+  Chilled water equipment,                !- Name
+  Chiller:Electric:EIR,                   !- Equipment 1 Object Type
+  Chiller;                                !- Equipment 1 Name
+
+Chiller:Electric:EIR,
+  Chiller,                                !- Name
+  1300000,                                !- Reference Capacity
+  4.154682138,                            !- Reference COP
+  18.88888889,                            !- Reference Leaving Chilled Water Temperature
+  35,                                     !- Reference Entering Condenser Fluid Temperature
+  0.03877390252,                          !- Reference Chilled Water Flow Rate
+  ,                                       !- Reference Condenser Fluid Flow Rate
+  Chiller capacity curve,                 !- Cooling Capacity Function of Temperature Curve Name
+  Chiller efficiency table,               !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+  Chiller part load,                      !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+  0.01,                                   !- Minimum Part Load Ratio
+  1,                                      !- Maximum Part Load Ratio
+  1,                                      !- Optimum Part Load Ratio
+  0.01,                                   !- Minimum Unloading Ratio
+  Chiller inlet,                          !- Chilled Water Inlet Node Name
+  Chiller outlet,                         !- Chilled Water Outlet Node Name
+  Condenser air inlet,                    !- Condenser Inlet Node Name
+  Condenser air outlet,                   !- Condenser Outlet Node Name
+  AirCooled,                              !- Condenser Type
+  ,                                       !- Condenser Fan Power Ratio
+  1,                                      !- Fraction of Compressor Electric Consumption Rejected by Condenser
+  2,                                      !- Leaving Chilled Water Lower Temperature Limit
+  LeavingSetpointModulated;               !- Chiller Flow Mode
+
+OutdoorAir:Node,
+  Condenser air inlet;                    !- Name
+
+Table:IndependentVariableList,
+  Chiller table variables,                !- Name
+  Water temperature,                      !- Independent Variable 1 Name
+  Outdoor temperature;                    !- Independent Variable 2 Name
+
+Table:IndependentVariable,
+  Water temperature,                      !- Name
+  Linear,                                 !- Interpolation Method
+  Constant,                               !- Extrapolation Method
+  5,                                      !- Minimum Value
+  30,                                     !- Maximum Value
+  18.88888889,                            !- Normalization Reference Value
+  Temperature,                            !- Unit Type
+  ,                                       !- External File Name
+  ,                                       !- External File Column Number
+  ,                                       !- External File Starting Row Number
+  5,                                      !- Value 1
+  7.222222222,                            !- Value 2
+  9,
+  15,
+  18.88888889,
+  22,
+  30;
+
+Table:IndependentVariable,
+  Outdoor temperature,                    !- Name
+  Linear,                                 !- Interpolation Method
+  Constant,                               !- Extrapolation Method
+  -20,                                    !- Minimum Value
+  45,                                     !- Maximum Value
+  35,                                     !- Normalization Reference Value
+  Temperature,                            !- Unit Type
+  ,                                       !- External File Name
+  ,                                       !- External File Column Number
+  ,                                       !- External File Starting Row Number
+  -20,                                    !- Value 1
+  -19,                                    !- Value 2
+  -18,
+  -17,
+  -16,
+  -15,
+  -14,
+  -13,
+  -12,
+  -11,
+  -10,
+  -9,
+  -8,
+  -7,
+  -6,
+  -5,
+  -4,
+  -3,
+  -2,
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45;
+
+Table:Lookup,
+  Chiller efficiency table, !- Name
+  Chiller table variables,  !- Independent Variable List Name
+  None,                     !- Normalization Method
+  ,                         !- Normalization Divisor
+  0.05,                     !- Minimum Output
+  5,                        !- Maximum Output
+  Dimensionless,            !- Output Unit Type
+  ,                         !- External File Name
+  ,                         !- External File Column Number
+  ,                         !- External File Starting Row Number
+  0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468,
+  0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468,
+  0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.729468, 0.748462,
+  0.78157, 0.814678, 0.847786, 0.880894, 0.914002, 0.94711, 0.980218, 1.013327, 1.046435, 1.079543, 1.112651,
+  1.145759, 1.178867, 1.211975, 1.245083, 1.278191, 1.311299, 1.344407, 1.377515, 1.410623, 1.443731, 1.476839,
+  1.509947, 1.543055, 1.576163, 1.609271, 1.642379, 1.675487, 1.708596, 1.741704, 1.774812, 1.80792, 1.841028,
+  0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665,
+  0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665,
+  0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665, 0.723665,
+  0.723665, 0.73521, 0.768055, 0.800899, 0.833744, 0.866589, 0.899433, 0.932278, 0.965123, 0.997967, 1.030812,
+  1.063657, 1.096501, 1.129346, 1.162191, 1.195036, 1.22788, 1.260725, 1.29357, 1.326414, 1.359259, 1.392104,
+  1.424948, 1.457793, 1.490638, 1.523482, 1.556327, 1.589172, 1.622017, 1.654861, 1.687706, 1.720551, 1.753395,
+  0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089,
+  0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089,
+  0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089, 0.719089,
+  0.719089, 0.719089, 0.719089, 0.737814, 0.770451, 0.803088, 0.835725, 0.868362, 0.900999, 0.933636, 0.966273,
+  0.99891, 1.031547, 1.064184, 1.096821, 1.129458, 1.162095, 1.194732, 1.227369, 1.260006, 1.292643, 1.32528,
+  1.357917, 1.390554, 1.423191, 1.455828, 1.488465, 1.521102, 1.553739, 1.586376, 1.619013, 1.65165, 1.684287,
+  0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064,
+  0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064,
+  0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064,
+  0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.704064, 0.722397, 0.754352,
+  0.786307, 0.818262, 0.850217, 0.882172, 0.914127, 0.946082, 0.978037, 1.009992, 1.041948, 1.073903, 1.105858,
+  1.137813, 1.169768, 1.201723, 1.233678, 1.265633, 1.297588, 1.329543, 1.361498, 1.393453, 1.425408, 1.457363,
+  0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656,
+  0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656,
+  0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656,
+  0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656, 0.694656,
+  0.694656, 0.694656, 0.716247, 0.747775, 0.779303, 0.810832, 0.84236, 0.873888, 0.905416, 0.936944, 0.968472,
+  1, 1.031528, 1.063056, 1.094584, 1.126112, 1.15764, 1.189168, 1.220697, 1.252225, 1.283753, 1.315281,
+  0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309,
+  0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309,
+  0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309,
+  0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.687309,
+  0.687309, 0.687309, 0.687309, 0.687309, 0.687309, 0.705206, 0.7364, 0.767595, 0.79879, 0.829984, 0.861179,
+  0.892373, 0.923568, 0.954763, 0.985957, 1.017152, 1.048347, 1.079541, 1.110736, 1.14193, 1.173125, 1.20432,
+  0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111,
+  0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111,
+  0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111,
+  0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111,
+  0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111, 0.669111,
+  0.669111, 0.669111, 0.686534, 0.716903, 0.747271, 0.77764, 0.808009, 0.838378, 0.868746, 0.899115, 0.929484;
+
+Curve:Biquadratic,
+  Chiller capacity curve,                 !- Name
+  1,                                      !- Coefficient1 Constant
+  0,                                      !- Coefficient2 x
+  0,                                      !- Coefficient3 x**2
+  0,                                      !- Coefficient4 y
+  0,                                      !- Coefficient5 y**2
+  0,                                      !- Coefficient6 x*y
+  5,                                      !- Minimum Value of x
+  30,                                     !- Maximum Value of x
+  -20,                                    !- Minimum Value of y
+  45;                                     !- Maximum Value of y
+
+Curve:Linear,
+  Chiller part load,                      !- Name
+  0,                                      !- Coefficient1 Constant
+  1,                                      !- Coefficient2 x
+  0,                                      !- Minimum Value of x
+  1;                                      !- Maximum Value of x
+
+HeatExchanger:FluidToFluid,
+  Free cooling,                           !- Name
+  Always on,                              !- Availability Schedule Name
+  Glycol to free cooling,                 !- Loop Demand Side Inlet Node Name
+  Glycol from free cooling,               !- Loop Demand Side Outlet Node Name
+  0.03101912202,                          !- Loop Demand Side Design Flow Rate
+  Pump outlet,                            !- Loop Supply Side Inlet Node Name
+  Free cooling outlet,                    !- Loop Supply Side Outlet Node Name
+  0.03101912202,                          !- Loop Supply Side Design Flow Rate
+  CounterFlow,                            !- Heat Exchange Model Type
+  5000000,                                !- Heat Exchanger U-Factor Times Area Value
+  CoolingSetpointModulated,               !- Control Type
+  Free cooling outlet,                    !- Heat Exchanger Setpoint Node Name
+  0.5,                                    !- Minimum Temperature Difference to Activate Heat Exchanger
+  FreeCooling;                            !- Heat Transfer Metering End Use Type
+
+SetpointManager:Scheduled,
+  Free cooling setpoint,                  !- Name
+  Temperature,                            !- Control Variable
+  Water supply temperature,               !- Schedule Name
+  Free cooling outlet;                    !- Setpoint Node or NodeList Name
+
+CondenserLoop,
+  Glycol,                                 !- Name
+  UserDefinedFluidType,                   !- Fluid Type
+  EG30,                                   !- User Defined Fluid Type
+  Glycol operation,                       !- Condenser Equipment Operation Scheme Name
+  Glycol supply outlet,                   !- Condenser Loop Temperature Setpoint Node Name
+  80,                                     !- Maximum Loop Temperature
+  -20,                                    !- Minimum Loop Temperature
+  0.03101912202,                          !- Maximum Loop Flow Rate
+  0,                                      !- Minimum Loop Flow Rate
+  autocalculate,                          !- Condenser Loop Volume
+  Glycol supply inlet,                    !- Condenser Side Inlet Node Name
+  Glycol supply outlet,                   !- Condenser Side Outlet Node Name
+  Glycol supply branches,                 !- Condenser Side Branch List Name
+  Glycol supply connectors,               !- Condenser Side Connector List Name
+  Glycol demand inlet,                    !- Demand Side Inlet Node Name
+  Glycol demand outlet,                   !- Demand Side Outlet Node Name
+  Glycol demand branches,                 !- Condenser Demand Side Branch List Name
+  Glycol demand connectors,               !- Condenser Demand Side Connector List Name
+  SequentialLoad;                         !- Load Distribution Scheme
+
+SetpointManager:Scheduled,
+  Glycol setpoint,                        !- Name
+  Temperature,                            !- Control Variable
+  Glycol supply temperature,              !- Schedule Name
+  Glycol supply outlet;                   !- Setpoint Node or NodeList Name
+
+BranchList,
+  Glycol supply branches,                 !- Name
+  Glycol supply inlet branch,             !- Branch 1 Name
+  Dry cooler branch,                      !- Branch 2 Name
+  Glycol supply bypass branch,            !- Branch 3 Name
+  Glycol supply outlet branch;            !- Branch 4 Name
+
+ConnectorList,
+  Glycol supply connectors,               !- Name
+  Connector:Splitter,                     !- Connector 1 Object Type
+  Glycol supply splitter,                 !- Connector 1 Name
+  Connector:Mixer,                        !- Connector 2 Object Type
+  Glycol supply mixer;                    !- Connector 2 Name
+
+Branch,
+  Glycol supply inlet branch,             !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pump:ConstantSpeed,                     !- Component 1 Object Type
+  Glycol pump,                            !- Component 1 Name
+  Glycol supply inlet,                    !- Component 1 Inlet Node Name
+  Glycol pump outlet;                     !- Component 1 Outlet Node Name
+
+Branch,
+  Dry cooler branch,                      !- Name
+  ,                                       !- Pressure Drop Curve Name
+  FluidCooler:SingleSpeed,                !- Component 1 Object Type
+  Dry cooler,                             !- Component 1 Name
+  Dry cooler inlet,                       !- Component 1 Inlet Node Name
+  Dry cooler outlet;                      !- Component 1 Outlet Node Name
+
+Branch,
+  Glycol supply bypass branch,            !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Glycol supply bypass pipe,              !- Component 1 Name
+  Glycol supply bypass inlet,             !- Component 1 Inlet Node Name
+  Glycol supply bypass outlet;            !- Component 1 Outlet Node Name
+
+Branch,
+  Glycol supply outlet branch,            !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Glycol supply outlet pipe,              !- Component 1 Name
+  Glycol supply outlet pipe inlet,        !- Component 1 Inlet Node Name
+  Glycol supply outlet;                   !- Component 1 Outlet Node Name
+
+Pipe:Adiabatic,
+  Glycol supply bypass pipe,              !- Name
+  Glycol supply bypass inlet,             !- Inlet Node Name
+  Glycol supply bypass outlet;            !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Glycol supply outlet pipe,              !- Name
+  Glycol supply outlet pipe inlet,        !- Inlet Node Name
+  Glycol supply outlet;                   !- Outlet Node Name
+
+Connector:Splitter,
+  Glycol supply splitter,                 !- Name
+  Glycol supply inlet branch,             !- Inlet Branch Name
+  Dry cooler branch,                      !- Outlet Branch 1 Name
+  Glycol supply bypass branch;            !- Outlet Branch 2 Name
+
+Connector:Mixer,
+  Glycol supply mixer,                    !- Name
+  Glycol supply outlet branch,            !- Outlet Branch Name
+  Dry cooler branch,                      !- Inlet Branch 1 Name
+  Glycol supply bypass branch;            !- Inlet Branch 2 Name
+
+BranchList,
+  Glycol demand branches,                 !- Name
+  Glycol demand inlet branch,             !- Branch 1 Name
+  Free cooling branch,                    !- Branch 2 Name
+  Glycol demand bypass branch,            !- Branch 3 Name
+  Glycol demand outlet branch;            !- Branch 4 Name
+
+ConnectorList,
+  Glycol demand connectors,               !- Name
+  Connector:Splitter,                     !- Connector 1 Object Type
+  Glycol demand splitter,                 !- Connector 1 Name
+  Connector:Mixer,                        !- Connector 2 Object Type
+  Glycol demand mixer;                    !- Connector 2 Name
+
+Branch,
+  Glycol demand inlet branch,             !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Glycol demand inlet pipe,               !- Component 1 Name
+  Glycol demand inlet,                    !- Component 1 Inlet Node Name
+  Glycol demand inlet pipe outlet;        !- Component 1 Outlet Node Name
+
+Branch,
+  Free cooling branch,                    !- Name
+  ,                                       !- Pressure Drop Curve Name
+  HeatExchanger:FluidToFluid,             !- Component 1 Object Type
+  Free cooling,                           !- Component 1 Name
+  Glycol to free cooling,                 !- Component 1 Inlet Node Name
+  Glycol from free cooling;               !- Component 1 Outlet Node Name
+
+Branch,
+  Glycol demand bypass branch,            !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Glycol demand bypass pipe,              !- Component 1 Name
+  Glycol demand bypass inlet,             !- Component 1 Inlet Node Name
+  Glycol demand bypass outlet;            !- Component 1 Outlet Node Name
+
+Branch,
+  Glycol demand outlet branch,            !- Name
+  ,                                       !- Pressure Drop Curve Name
+  Pipe:Adiabatic,                         !- Component 1 Object Type
+  Glycol demand outlet pipe,              !- Component 1 Name
+  Glycol demand outlet pipe inlet,        !- Component 1 Inlet Node Name
+  Glycol demand outlet;                   !- Component 1 Outlet Node Name
+
+Pipe:Adiabatic,
+  Glycol demand inlet pipe,               !- Name
+  Glycol demand inlet,                    !- Inlet Node Name
+  Glycol demand inlet pipe outlet;        !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Glycol demand bypass pipe,              !- Name
+  Glycol demand bypass inlet,             !- Inlet Node Name
+  Glycol demand bypass outlet;            !- Outlet Node Name
+
+Pipe:Adiabatic,
+  Glycol demand outlet pipe,              !- Name
+  Glycol demand outlet pipe inlet,        !- Inlet Node Name
+  Glycol demand outlet;                   !- Outlet Node Name
+
+Connector:Splitter,
+  Glycol demand splitter,                 !- Name
+  Glycol demand inlet branch,             !- Inlet Branch Name
+  Free cooling branch,                    !- Outlet Branch 1 Name
+  Glycol demand bypass branch;            !- Outlet Branch 2 Name
+
+Connector:Mixer,
+  Glycol demand mixer,                    !- Name
+  Glycol demand outlet branch,            !- Outlet Branch Name
+  Free cooling branch,                    !- Inlet Branch 1 Name
+  Glycol demand bypass branch;            !- Inlet Branch 2 Name
+
+Pump:ConstantSpeed,
+  Glycol pump,                            !- Name
+  Glycol supply inlet,                    !- Inlet Node Name
+  Glycol pump outlet,                     !- Outlet Node Name
+  0.03101912202,                          !- Design Flow Rate
+  1000,                                   !- Design Pump Head
+  51.6985367,                             !- Design Power Consumption
+  0.9,                                    !- Motor Efficiency
+  0,                                      !- Fraction of Motor Inefficiencies to Fluid Stream
+  Intermittent;                           !- Pump Control Type
+
+CondenserEquipmentOperationSchemes,
+  Glycol operation,                       !- Name
+  PlantEquipmentOperation:CoolingLoad,    !- Control Scheme 1 Object Type
+  Glycol cooling load,                    !- Control Scheme 1 Name
+  Always on;                              !- Control Scheme 1 Schedule Name
+
+PlantEquipmentOperation:CoolingLoad,
+  Glycol cooling load,                    !- Name
+  0,                                      !- Load Range 1 Lower Limit
+  1e+10,                                  !- Load Range 1 Upper Limit
+  Glycol equipment;                       !- Range 1 Equipment List Name
+
+PlantEquipmentList,
+  Glycol equipment,                       !- Name
+  FluidCooler:SingleSpeed,                !- Equipment 1 Object Type
+  Dry cooler;                             !- Equipment 1 Name
+
+FluidCooler:SingleSpeed,
+  Dry cooler,                             !- Name
+  Dry cooler inlet,                       !- Water Inlet Node Name
+  Dry cooler outlet,                      !- Water Outlet Node Name
+  UFactorTimesAreaAndDesignWaterFlowRate,  !- Performance Input Method
+  205357.9316,                            !- Design Air Flow Rate U-factor Times Area Value
+  ,                                       !- Nominal Capacity
+  27.77777778,                            !- Design Entering Water Temperature
+  20,                                     !- Design Entering Air Temperature
+  15,                                     !- Design Entering Air Wetbulb Temperature
+  0.03101912202,                          !- Design Water Flow Rate
+  224,                                    !- Design Air Flow Rate
+  64000,                                  !- Design Air Flow Rate Fan Power
+  ;                                       !- Outdoor Air Inlet Node Name
+
+Output:Variable,
+  Chiller,                                !- Key Value
+  Chiller Electricity Energy,             !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  Chiller,                                !- Key Value
+  Chiller Evaporator Cooling Energy,      !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Fluid Heat Exchanger Heat Transfer Energy,  !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Cooling Coil Total Cooling Energy,      !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Fan Electricity Energy,                 !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Pump Electricity Energy,                !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Zone Mean Air Temperature,              !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Cooling Tower Fan Electricity Energy,   !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  Chilled water supply outlet,            !- Key Value
+  System Node Temperature,                !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  Air handler outlet,                     !- Key Value
+  System Node Temperature,                !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  Pump outlet,                            !- Key Value
+  System Node Temperature,                !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  *,                                      !- Key Value
+  Site Outdoor Air Drybulb Temperature,   !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+Output:Variable,
+  Pump outlet,                            !- Key Value
+  System Node Mass Flow Rate,             !- Variable Name
+  Hourly;                                 !- Reporting Frequency
+
+OutputControl:Table:Style,
+  Comma;                                  !- Column Separator
+
+Output:Table:SummaryReports,
+  AnnualBuildingUtilityPerformanceSummary;  !- Report 1 Name
+
+OutdoorAir:Mixer,
+  Outdoor air mixer,                      !- Name
+  Mixer outlet,                           !- Mixed Air Node Name
+  Outdoor air inlet,                      !- Outdoor Air Stream Node Name
+  Relief air outlet,                      !- Relief Air Stream Node Name
+  Air handler inlet;                      !- Return Air Stream Node Name
+
+OutdoorAir:Node,
+  Outdoor air inlet;                      !- Name
