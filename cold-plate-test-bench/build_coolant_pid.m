@@ -4,6 +4,7 @@
 load('pid_gains.mat', 'K', 'tau', 'theta', 'Kp', 'Ti')
 m = 'coolant_pid';
 if bdIsLoaded(m), close_system(m, 0), end
+if isfile([m '.slx']), delete([m '.slx']), end      % the file is written again below
 new_system(m)
 if usejava('desktop'), open_system(m), end
 add = @(lib, name, pos, varargin) add_block(lib, [m '/' name], 'Position', pos, varargin{:});
