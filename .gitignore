@@ -1,0 +1,9 @@
+__pycache__/
+rack-cooling-loop/build/
+
+# written by MATLAB and Simulink
+*.mat
+*.slxc
+slprj/
+cold-plate-test-bench/matlab_results.*
+cold-plate-test-bench/coolant_pid_diagram.png
